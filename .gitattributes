@@ -1,0 +1,12 @@
+# Normalize text files to LF in the repository.
+* text=auto
+
+# Files that are run on Linux/macOS must keep LF in the working tree as well.
+Makefile text eol=lf
+*.mk text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+
+# Unreal binary assets
+*.uasset binary
+*.umap binary

@@ -1,0 +1,33 @@
+# Unreal Engine build output and caches (project and plugins)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# Generated IDE project files
+*.sln
+*.slnx
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.opendb
+*.code-workspace
+.vs/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Standalone test builds (Makefiles write to ./build) and the .NET cross-check harness
+Tests/Standalone/**/build/
+Tests/Standalone/**/bin/
+Tests/Standalone/**/obj/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
