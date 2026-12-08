@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- C# reference harness: compiles the ORIGINAL NetSyncSmoothing.cs, NetSyncTransformApplier.cs,
+       DataStructure.cs and MovingFloorManager.cs (not modified, not copied) against a tiny UnityEngine
+       shim (UnityShim.cs) and replays scenario files, so the C++ port can be compared numerically with
+       the C# implementation. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseAppHost>false</UseAppHost>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NetSyncScriptsDir Condition="'$(NetSyncScriptsDir)' == ''">$(HOME)/styly-netsync-ue-test/STYLY-NetSync/STYLY-NetSync-Unity/Packages/com.styly.styly-netsync/Runtime/Internal Scripts</NetSyncScriptsDir>
+    <NetSyncSmoothingPath Condition="'$(NetSyncSmoothingPath)' == ''">$(NetSyncScriptsDir)/NetSyncSmoothing.cs</NetSyncSmoothingPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="UnityShim.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="FloorHarness.cs" />
+    <Compile Include="$(NetSyncSmoothingPath)" />
+    <Compile Include="$(NetSyncScriptsDir)/NetSyncTransformApplier.cs" />
+    <Compile Include="$(NetSyncScriptsDir)/DataStructure.cs" />
+    <Compile Include="$(NetSyncScriptsDir)/MovingFloorManager.cs" />
+  </ItemGroup>
+
+</Project>

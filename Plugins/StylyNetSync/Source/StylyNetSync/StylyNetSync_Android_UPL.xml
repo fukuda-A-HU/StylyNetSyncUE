@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  StylyNetSync_Android_UPL.xml
+  Part of the STYLY-NetSync Unreal Engine port (no direct Unity counterpart: Unity adds the Android
+  INTERNET permission by itself when the scripts use networking, and its package ships no AndroidManifest).
+
+  Server discovery sends a UDP broadcast (port 49999) and the connection uses TCP, so INTERNET is the only
+  permission needed. Receiving the discovery reply is plain unicast, so no multicast lock
+  (CHANGE_WIFI_MULTICAST_STATE) and no ACCESS_WIFI_STATE are requested.
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="StylyNetSync: adding the INTERNET permission to AndroidManifest.xml"/>
+	</init>
+	<androidManifestUpdates>
+		<addPermission android:name="android.permission.INTERNET"/>
+	</androidManifestUpdates>
+</root>

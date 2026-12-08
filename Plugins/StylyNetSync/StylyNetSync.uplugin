@@ -1,0 +1,30 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "STYLY NetSync (Unofficial UE Port)",
+	"Description": "STYLY-NetSync の UE クライアント移植（非公式）。STYLY 公式 Python サーバーと同じワイヤプロトコル v8 を話し、Unity クライアントと同じルームで姿勢・RPC・Network Variables を同期する。",
+	"Category": "Networking",
+	"CreatedBy": "Unofficial port of STYLY-NetSync (Apache-2.0)",
+	"CreatedByURL": "https://github.com/styly-dev/STYLY-NetSync",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "StylyNetSync",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "StylyNetSyncEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

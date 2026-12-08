@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  StylyNetSync_IOS_UPL.xml
+  Part of the STYLY-NetSync Unreal Engine port.
+  Ported from STYLY-NetSync Editor/iOSInfoPlistLocalNetwork.cs (Apache-2.0), modified: the Unity Xcode
+  post-process hook that writes Info.plist becomes an Unreal Plugin Language (UPL) plist update.
+
+  iOS 14+ shows the "Local Network" privacy prompt (and blocks LAN traffic) unless Info.plist contains
+  NSLocalNetworkUsageDescription. The original adds only this key (no NSBonjourServices): server discovery
+  on iOS uses the TCP subnet scan, which is plain TCP and needs no Bonjour service declaration.
+
+  If your project already sets NSLocalNetworkUsageDescription (Project Settings > Platforms > iOS >
+  Extra PList Data), remove it there to avoid a duplicate key, or edit the text below.
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="StylyNetSync: adding NSLocalNetworkUsageDescription to Info.plist"/>
+	</init>
+	<iosPListUpdates>
+		<addElements tag="dict" once="true">
+			<key>NSLocalNetworkUsageDescription</key>
+			<string>This app uses the local network to discover and communicate with devices for synchronization.</string>
+		</addElements>
+	</iosPListUpdates>
+</root>
