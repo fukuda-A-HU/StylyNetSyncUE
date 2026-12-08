@@ -1,0 +1,16 @@
+StylyNetSync (Unreal Engine plugin)
+
+This product is an unofficial port of STYLY-NetSync to Unreal Engine and is a
+modified work based on:
+
+  STYLY-NetSync
+  Copyright STYLY, Inc.
+  https://github.com/styly-dev/STYLY-NetSync
+  Licensed under the Apache License, Version 2.0
+
+Changes: the Unity (C#) client was reimplemented in C++ for Unreal Engine 5
+(wire protocol v8 serialization, a native ZMTP 3.0 implementation replacing
+NetMQ, and an Unreal Engine integration layer). Each ported source file states
+the original file it derives from in its header comment.
+
+This port is not affiliated with or endorsed by STYLY, Inc.
